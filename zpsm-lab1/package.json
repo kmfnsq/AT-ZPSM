@@ -1,0 +1,19 @@
+{
+  "name": "zpsm-lab1",
+  "version": "1.0.0",
+  "description": "Konspekt 1. Srodowisko, repozytorium i powrot do jezyka",
+  "main": "index.js",
+  "scripts": {
+  	"start": "node src/app.ts",
+	"check": "tsc --noEmit"	
+  },
+  "keywords": ["node", "typescript", "npm", "tsc", "zpsm"],
+  "author": "Milosz Fedorczak 38039",
+  "homepage": "https://github.com/kmfnsq/Zaawansowane_Programowanie_Systemow_Mobilnych",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}
