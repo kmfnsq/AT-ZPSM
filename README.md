@@ -4,7 +4,7 @@
 
 | Laboratorium | Temat | Status |
 |---|---|---|
-| Lab 01 | Środowisko, repozytorium i powrót do języka | w ||
+| Lab 01 | Środowisko, repozytorium i powrót do języka | F ||
 
 ## Technologie
 - JavaScript
