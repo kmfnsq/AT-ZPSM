@@ -1,9 +1,14 @@
+// Lodash jest zbedny, zwiekszajac jedynie ilosc bibliotek i rozmiaru projektu bez zadnej korzysci. Jest to dlatego ze funkcje filter map i reduce ktore uzywamy z tego pakietu sa wbudowane natywnie w standard ECMAScript od ES5/ES2015
+
+import filter from "lodash/filter.js"
+import reduce from "lodash/reduce.js"
+
 export class Calculator {
 	private readonly values: number[] = [];
 	private readonly rejected: unknown[] = [];
 
 	constructor(input: unknown[]) {
-		this.values = input.filter(this.isUsableNumber);
+		this.values = filter(input, this.isUsableNumber);
 
 		input.forEach((elem, index) => {
 			if (!this.isUsableNumber(elem)) {
@@ -28,23 +33,23 @@ export class Calculator {
 	}
 
 
-	add()	   : number { return this.values.reduce((acc, elem) => acc + elem, 0); }
+	add()	   : number { return reduce(this.values, (acc, elem) => acc + elem, 0); }
 	
 	subtract() : number {
 		const [first, ...rest] = this.values;
 		if (first === undefined) return 0;
-		return this.values.reduce((acc, elem) => acc - elem, first);
+		return reduce(this.values, (acc, elem) => acc - elem, first);
 	}
 	
 	multiply() : number {
 		if (this.isEmpty()) return 0;
-		return this.values.reduce((acc, elem) => acc * elem, 1); 
+		return reduce(this.values, (acc, elem) => acc * elem, 1); 
 	}
 	
 	divide()   : number {
 		const [first, ...rest] = this.values;	
 		if (first === undefined) return 0;
-		return this.values.reduce((acc, elem, index) => {
+		return reduce(rest, (acc, elem, index) => {
 			if (elem === 0) {
 				console.warn(`Division by zero, skipping... (argument ${index + 2})`);
 				return acc;
