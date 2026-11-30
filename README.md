@@ -8,7 +8,7 @@ Hasło do konspektów: `zpsm26`
 | [Laboratorium_01/](./Laboratorium_01/) | Środowisko, repozytorium i powrót do języka | Ukończone |
 | [Laboratorium_02/](./Laboratorium_02/) | Dane, JSON i praca na gałęziach | Ukończone |
 | [Laboratorium_03/](./Laboratorium_03/) | Pierwsza aplikacja w React Native | Ukończone |
-| [Laboratorium_04/](./Laboratorium_04/) | Kalkulator - pełna siatka i orientacja pozioma | W trakcie |
+| [Laboratorium_04/](./Laboratorium_04/) | Kalkulator - pełna siatka i orientacja pozioma | Ukończone |
 
 ## Technologie
 - JavaScript
