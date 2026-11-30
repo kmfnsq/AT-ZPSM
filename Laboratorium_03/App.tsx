@@ -1,9 +1,11 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 export default function App() {
   return (
-    <View style={styles.container}>
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text>Header</Text>
       </View>
@@ -15,7 +17,8 @@ export default function App() {
       <View style={styles.footer}>
         <Text>Footer</Text>
       </View>
-    </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
