@@ -6,11 +6,15 @@
 |---|---|---|
 | [Laboratorium_01/](./Laboratorium_01/) | Środowisko, repozytorium i powrót do języka | Ukończone |
 | [Laboratorium_02/](./Laboratorium_02/) | Dane, JSON i praca na gałęziach | Ukończone |
+| [Laboratorium_03/](./Laboratorium_03/) | Pierwsza aplikacja w React Native | W trakcie |
 
 ## Technologie
 - JavaScript
 - TypeScript
 - Node.js
+- Expo / Expo Go
+- Android SDK (Emulator)
+- Xcode (iOS Emulator)
 
 ## Ściąga
 Sprawdzenie wersji node.js:
