@@ -2,6 +2,23 @@ import { type ComponentRef, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
+const KEY_ROWS = [
+  ['AC', '( )', '%', '÷'],
+  ['7', '8', '9', '×'],
+  ['4', '5', '6', '−'],
+  ['1', '2', '3', '+'],
+  ['0', ',', '⌫', '='],
+];
+
+// Jeden wspólny odstęp dla całego ekranu kalkulatora.
+const GAP = 10;
+
+function whichParanthesisToUse(expression: string): string {
+  const openCount = expression.split('(').length - expression.split(')').length;
+  const canClose = openCount > 0 && /[0-9)%]$/.test(expression);
+  return canClose ? ')' : '(';
+}
+
 export default function App() {
   return (
     <SafeAreaProvider>
@@ -16,18 +33,37 @@ function CalculatorScreen() {
   const [expression, setExpression] = useState('');
 
   function append(symbol: string): void {
-    setExpression(expression + symbol);
+    setExpression((previous) => previous + symbol);
+  }
+
+  function handlePress(key: string): void {
+    switch (key) {
+      case 'AC':
+        setExpression('');
+        break;
+      case '⌫':
+        setExpression((previous) => previous.slice(0, -1));
+        break;
+      case '( )':
+        setExpression((previous) => previous + whichParanthesisToUse(previous));
+        break;
+      default:
+        append(key);
+    }
   }
 
   return (
     <View style={styles.calculator}>
       <Display value={expression || '0'} />
 
-      <View style={styles.buttonRow}>
-        <CalcButton label="7" onPress={() => append('7')} />
-        <CalcButton label="8" onPress={() => append('8')} />
-        <CalcButton label="9" onPress={() => append('9')} />
-        <CalcButton label="/" onPress={() => append('/')} />
+      <View style={styles.keypad}>
+        {KEY_ROWS.map((row) => (
+          <View key={row.join()} style={styles.buttonRow}>
+            {row.map((key) => (
+              <CalcButton key={key} label={key} onPress={() => handlePress(key)} />
+            ))}
+          </View>
+        ))}
       </View>
     </View>
   );
@@ -48,7 +84,7 @@ function Display({ value }: DisplayProps) {
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.displayContent}
         
-        // Po dopisaniu znaku pokazujemy koniec wyrażenia.
+        // Po dopisaniu znaku
         onContentSizeChange={() => scrollRef.current?.scrollToEnd({ animated: false })}
       >
         <Text style={styles.displayText}>{value}</Text>
@@ -81,8 +117,8 @@ const styles = StyleSheet.create({
   calculator: {
     flex: 1,
     paddingHorizontal: 23,
-    paddingTop: 16,
-    gap: 10,
+    paddingVertical: 16,
+    gap: GAP,
   },
   display: {
     minHeight: 82,
@@ -101,13 +137,17 @@ const styles = StyleSheet.create({
     fontSize: 36,
     textAlign: 'right',
   },
+  keypad: {
+    flex: 1,
+    gap: GAP,
+  },
   buttonRow: {
+    flex: 1,
     flexDirection: 'row',
-    gap: 9,
+    gap: GAP,
   },
   calcButton: {
     flex: 1,
-    aspectRatio: 1,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: '#eceff3',
