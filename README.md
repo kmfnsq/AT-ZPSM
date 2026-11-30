@@ -5,7 +5,7 @@
 | Laboratorium | Temat | Status |
 |---|---|---|
 | [Laboratorium_01/](./Laboratorium_01/) | Środowisko, repozytorium i powrót do języka | Ukończone |
-| [Laboratorium_02/](./Laboratorium_02/) | Dane, JSON i praca na gałęziach | W trakcie |
+| [Laboratorium_02/](./Laboratorium_02/) | Dane, JSON i praca na gałęziach | Ukończone |
 
 ## Technologie
 - JavaScript
