@@ -96,5 +96,5 @@ $ git push -u origin
 ```
 Uruchamianie Expo:
 ```bash
-& npx expo start
+$ npx expo start
 ```
