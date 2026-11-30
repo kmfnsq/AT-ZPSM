@@ -1,4 +1,5 @@
 # Zaawansowane Programowanie Systemów Mobilnych – Laboratoria
+Hasło do konspektów: `zpsm26`
 
 ## Lista laboratoriów
 
