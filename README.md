@@ -6,7 +6,7 @@
 |---|---|---|
 | [Laboratorium_01/](./Laboratorium_01/) | Środowisko, repozytorium i powrót do języka | Ukończone |
 | [Laboratorium_02/](./Laboratorium_02/) | Dane, JSON i praca na gałęziach | Ukończone |
-| [Laboratorium_03/](./Laboratorium_03/) | Pierwsza aplikacja w React Native | W trakcie |
+| [Laboratorium_03/](./Laboratorium_03/) | Pierwsza aplikacja w React Native | Ukończone |
 
 ## Technologie
 - JavaScript
