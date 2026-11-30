@@ -52,4 +52,16 @@ export class Calculator {
 			return acc / elem
 		}, first); 
 	}
+
+	min(): number { 
+		return this.isEmpty() ? 0 : Math.min(...this.values); 
+	}
+
+	max(): number { 
+		return this.isEmpty() ? 0 : Math.max(...this.values); 
+	}
+
+	mean(): number { 
+		return this.isEmpty() ? 0 : this.add() / this.values.length; 
+	}
 }
