@@ -36,3 +36,14 @@ export function printSummary(user: User) {
 
     console.log(`${firstName} ${lastName} - weighted average: ${average.toFixed(2)}`);
 }
+
+export function findSubjectByWeight(user: User, weight: number) {
+    const subject = user.subjects.find((elem) => elem.weight === weight);
+    if (!subject) {
+        console.log(`Nie znaleziono przedmiotu o podanej wadze!`);
+        return;
+    }
+
+    console.log(subject.name);
+    return subject;
+}
