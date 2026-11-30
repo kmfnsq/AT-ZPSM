@@ -93,3 +93,7 @@ Pushowanie zmian:
 ```bash
 $ git push -u origin
 ```
+Uruchamianie Expo:
+```bash
+& npx expo start
+```
