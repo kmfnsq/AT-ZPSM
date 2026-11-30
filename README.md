@@ -1,4 +1,5 @@
 # Zaawansowane Programowanie Systemów Mobilnych – Laboratoria
+Hasło do konspektów: `zpsm26`
 
 ## Lista laboratoriów
 
@@ -6,11 +7,15 @@
 |---|---|---|
 | [Laboratorium_01/](./Laboratorium_01/) | Środowisko, repozytorium i powrót do języka | Ukończone |
 | [Laboratorium_02/](./Laboratorium_02/) | Dane, JSON i praca na gałęziach | Ukończone |
+| [Laboratorium_03/](./Laboratorium_03/) | Pierwsza aplikacja w React Native | Ukończone |
 
 ## Technologie
 - JavaScript
 - TypeScript
 - Node.js
+- Expo / Expo Go
+- Android SDK (Emulator)
+- Xcode (iOS Emulator)
 
 ## Ściąga
 Sprawdzenie wersji node.js:
@@ -88,4 +93,8 @@ $ git remote remove
 Pushowanie zmian:
 ```bash
 $ git push -u origin
+```
+Uruchamianie Expo:
+```bash
+$ npx expo start
 ```
