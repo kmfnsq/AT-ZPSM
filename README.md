@@ -11,7 +11,7 @@ Hasło do konspektów: `zpsm26`
 | [Laboratorium_04/](./Laboratorium_04/) | [Konspekt 4. Kalkulator - pełna siatka i orientacja pozioma](./Laboratorium_04/Konspekt_04.pdf) | Ukończone |
 | [Laboratorium_05/](./Laboratorium_05/) | [Konspekt 5. Własne komponenty i ekran startowy](./Laboratorium_05/Konspekt_05.pdf) | Ukończone |
 | [Laboratorium_06/](./Laboratorium_06/) | [Konspekt 6. Kalkulator liczy, i skąd wiadomo że dobrze](./Laboratorium_06/Konspekt_06.pdf) | Ukończone |
-| [Kolokwium I](./Laboratorium_07/) | Projekt 1. Konspekty 3-6 | W trakcie |
+| [Kolokwium I](./Laboratorium_07_Kolokwium_I/) | Projekt 1. Konspekty 3-6 | Ukończone |
 | [Laboratorium_08/](./Laboratorium_08/) | [Konspekt 7. Nawigacja: trzy ekrany, szuflada i przycisk Wstecz]() | W trakcie |
 | [Laboratorium_09/](./Laboratorium_09/) | [Konspekt 8. Co zostaje po zamknięciu aplikacji]() | W trakcie |
 | [Laboratorium_10/](./Laboratorium_10/) |  | W trakcie |
