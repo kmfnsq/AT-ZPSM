@@ -5,6 +5,11 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { GAP, Keypad } from './src/components/Keypad';
 import { BASIC_KEYSET, EXTENDED_KEYSET} from './src/keys';
 
+import * as SplashScreen from 'expo-splash-screen';
+
+SplashScreen.preventAutoHideAsync();
+SplashScreen.setOptions({ duration: 400, fade: true });
+
 const INSERTS: Record<string, string> = {
   'x²': '^2',
   '√': '√(',
@@ -19,6 +24,8 @@ function nextParenthesis(expression: string): string {
 }
 
 export default function App() {
+  SplashScreen.hideAsync();
+  
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.container}>
