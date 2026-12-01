@@ -9,7 +9,7 @@ Hasło do konspektów: `zpsm26`
 | [Laboratorium_02/](./Laboratorium_02/) | [Konspekt 2. Dane, JSON i praca na gałęziach](./Laboratorium_02/Konspekt_02.pdf) | Ukończone |
 | [Laboratorium_03/](./Laboratorium_03/) | [Konspekt 3. Pierwsza aplikacja w React Native](./Laboratorium_03/Konspekt_03.pdf) | Ukończone |
 | [Laboratorium_04/](./Laboratorium_04/) | [Konspekt 4. Kalkulator - pełna siatka i orientacja pozioma](./Laboratorium_04/Konspekt_04.pdf) | Ukończone |
-| [Laboratorium_05/](./Laboratorium_05/) | [Konspekt 5. Własne komponenty i ekran startowy](./Laboratorium_05/Konspekt_05.pdf) | W trakcie |
+| [Laboratorium_05/](./Laboratorium_05/) | [Konspekt 5. Własne komponenty i ekran startowy](./Laboratorium_05/Konspekt_05.pdf) | Ukończone |
 | [Laboratorium_06/](./Laboratorium_06/) | [Konspekt 6. Kalkulator liczy, i skąd wiadomo że dobrze]() | W trakcie |
 | [Kolokwium I](./Laboratorium_07/) | Projekt 1. Konspekty 3-6 | W trakcie |
 | [Laboratorium_08/](./Laboratorium_08/) | [Konspekt 7. Nawigacja: trzy ekrany, szuflada i przycisk Wstecz]() | W trakcie |
