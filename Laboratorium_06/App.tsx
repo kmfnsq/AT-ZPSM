@@ -25,6 +25,10 @@ function nextParenthesis(expression: string): string {
   return canClose ? ')' : '(';
 }
 
+function formatResult(result: number): string {
+  return String(Number(result.toPrecision(15))).replace('.', ',').replace(/-/g, '−');
+}
+
 export default function App() {
   SplashScreen.hideAsync();
 
@@ -47,6 +51,15 @@ function CalculatorScreen() {
     setExpression((previous) => previous + symbol);
   }
 
+  function showResult(): void {
+    try {
+      const result = evaluate(expression);
+      if (Number.isFinite(result)) {
+        setExpression(formatResult(result));
+      }
+    } catch {}
+  }
+
   function handlePress(label: string): void {
     switch (label) {
       case 'AC':
@@ -59,7 +72,7 @@ function CalculatorScreen() {
         setExpression((previous) => previous + nextParenthesis(previous));
         break;
       case '=':
-        console.log(evaluate(expression));
+        showResult();
         break;
       default:
         append(INSERTS[label] ?? label);
