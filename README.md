@@ -1,16 +1,33 @@
 # Zaawansowane Programowanie Systemów Mobilnych – Laboratoria
+Hasło do konspektów: `zpsm26`
 
 ## Lista laboratoriów
 
 | Laboratorium | Temat | Status |
 |---|---|---|
-| [Laboratorium_01/](./Laboratorium_01/) | Środowisko, repozytorium i powrót do języka | Ukończone |
-| [Laboratorium_02/](./Laboratorium_02/) | Dane, JSON i praca na gałęziach | Ukończone |
+| [Laboratorium_01/](./Laboratorium_01/) | [Konspekt 1. Środowisko, repozytorium i powrót do języka](./Laboratorium_01/Konspekt_01.pdf) | Ukończone |
+| [Laboratorium_02/](./Laboratorium_02/) | [Konspekt 2. Dane, JSON i praca na gałęziach](./Laboratorium_02/Konspekt_02.pdf) | Ukończone |
+| [Laboratorium_03/](./Laboratorium_03/) | [Konspekt 3. Pierwsza aplikacja w React Native](./Laboratorium_03/Konspekt_03.pdf) | Ukończone |
+| [Laboratorium_04/](./Laboratorium_04/) | [Konspekt 4. Kalkulator - pełna siatka i orientacja pozioma]() | W trakcie |
+| [Laboratorium_05/](./Laboratorium_05/) | [Konspekt 5. Własne komponenty i ekran startowy]() | W trakcie |
+| [Laboratorium_06/](./Laboratorium_06/) | [Konspekt 6. Kalkulator liczy, i skąd wiadomo że dobrze]() | W trakcie |
+| [Kolokwium I](./Laboratorium_07/) | Projekt 1. Konspekty 3-6 | W trakcie |
+| [Laboratorium_08/](./Laboratorium_08/) | [Konspekt 7. Nawigacja: trzy ekrany, szuflada i przycisk Wstecz]() | W trakcie |
+| [Laboratorium_09/](./Laboratorium_09/) | [Konspekt 8. Co zostaje po zamknięciu aplikacji]() | W trakcie |
+| [Laboratorium_10/](./Laboratorium_10/) |  | W trakcie |
+| [Laboratorium_11/](./Laboratorium_11/) |  | W trakcie |
+| [Laboratorium_12/](./Laboratorium_12/) |  | W trakcie |
+| [Kolokwium II](./Laboratorium_13/) |  | W trakcie |
+| [Laboratorium_14/](./Laboratorium_14/) |  | W trakcie |
+| [Kolokwium III](./Laboratorium_15/) |  | W trakcie |
 
 ## Technologie
-- JavaScript
-- TypeScript
-- Node.js
+- [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Node.js](https://nodejs.org/en)
+- [Expo / Expo Go](https://expo.dev/)
+- [Android SDK (Emulator)](https://developer.android.com/studio?hl=pl)
+- [Xcode (iOS Emulator)](https://developer.apple.com/xcode/)
 
 ## Ściąga
 Sprawdzenie wersji node.js:
