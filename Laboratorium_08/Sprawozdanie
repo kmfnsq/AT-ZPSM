@@ -1,0 +1,6 @@
+Tabela:
+| Gdzie                     | Czym cofnac     | Co sie stalo - Android    | Co sie stalo - iOS         |
+| ekran testu               | gest / strzalka | powrot do ekranu glownego | nie posiadam emulatora iOS |
+| ekran glowny              | gest / przycisk | zamkniecie aplikacji      | nie posiadam emulatora iOS |
+| ekran wynikow             | gest / przycisk | powrot do ekranu glownego | nie posiadam emulatora iOS |
+| test otwarty z szuflady   | gest / strzalka | powrot do ekranu glownego | nie posiadam emulatora iOS |
