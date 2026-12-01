@@ -1,7 +1,16 @@
 import { type ComponentRef, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+
+import { CalculatorKey } from './src/components/CalculatorKey';
 import { BASIC_KEYSET, EXTENDED_KEYSET, type Key } from './src/keys';
+
+const INSERTS: Record<string, string> = {
+  'x²': '^2',
+  '√': '√(',
+  'xʸ': '^',
+  '1/x': '1÷(',
+};
 
 const GAP = 10;
 
@@ -31,8 +40,8 @@ function CalculatorScreen() {
     setExpression((previous) => previous + symbol);
   }
 
-  function handlePress(key: Key): void {
-    switch (key.label) {
+  function handlePress(label: string): void {
+    switch (label) {
       case 'AC':
         setExpression('');
         break;
@@ -43,7 +52,7 @@ function CalculatorScreen() {
         setExpression((previous) => previous + nextParenthesis(previous));
         break;
       default:
-        append(key.value ?? key.label);
+        append(INSERTS[label] ?? label);
     }
   }
 
@@ -61,7 +70,7 @@ function CalculatorScreen() {
 
 type KeypadProps = {
   rows: Key[][];
-  onKeyPress: (key: Key) => void;
+  onKeyPress: (label: string) => void;
 };
 
 // Jedna siatka dla obu bloków: dzieli listę klawiszy na rzędy po `columns` sztuk.
@@ -73,7 +82,7 @@ function Keypad({ rows, onKeyPress }: KeypadProps) {
       {rows.map((row) => (
         <View key={row[0].label} style={styles.buttonRow}>
           {row.map((key) => (
-            <CalcButton key={key.label} label={key.label} span={key.span} onPress={() => onKeyPress(key)} />
+            <CalculatorKey key={key.label} item={key} onPress={onKeyPress} />
           ))}
         </View>
       ))}
@@ -102,27 +111,6 @@ function Display({ value, compact }: DisplayProps) {
         <Text style={styles.displayText}>{value}</Text>
       </ScrollView>
     </View>
-  );
-}
-
-type CalcButtonProps = {
-  label: string;
-  span?: number;
-  onPress: () => void;
-};
-
-function CalcButton({ label, span = 1, onPress }: CalcButtonProps) {
-  return (
-    <Pressable
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.calcButton,
-        { flexGrow: span, flexBasis: GAP * (span - 1) },
-        pressed && styles.calcButtonPressed,
-      ]}
-    >
-      <Text style={styles.calcButtonText}>{label}</Text>
-    </Pressable>
   );
 }
 
@@ -176,19 +164,5 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     gap: GAP,
-  },
-  calcButton: {
-    flexShrink: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#eceff3',
-    borderRadius: 12,
-  },
-  calcButtonPressed: {
-    opacity: 0.6,
-  },
-  calcButtonText: {
-    color: '#1a3a5c',
-    fontSize: 22,
   },
 });
