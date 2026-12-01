@@ -3,7 +3,7 @@
     "name": "AT-ZPSM-Kalkulator",
     "slug": "AT-ZPSM-Kalkulator",
     "version": "4.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
