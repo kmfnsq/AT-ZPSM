@@ -1,28 +1,8 @@
 import { type ComponentRef, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { BASIC_KEYSET, EXTENDED_KEYSET, type Key } from './src/keys';
 
-type Key = {
-  label: string;
-  value?: string;
-};
-
-const BASIC_KEYSET: Key[] = [
-  { label: 'AC' }, { label: '( )' }, { label: '%' }, { label: '÷' },
-  { label: '7' }, { label: '8' }, { label: '9' }, { label: '×' },
-  { label: '4' }, { label: '5' }, { label: '6' }, { label: '−' },
-  { label: '1' }, { label: '2' }, { label: '3' }, { label: '+' },
-  { label: '0' }, { label: ',' }, { label: '⌫' }, { label: '=' },
-];
-
-const EXTENDED_KEYSET: Key[] = [
-  { label: '(' }, { label: ')' },
-  { label: 'x²', value: '^2' }, { label: '√', value: '√(' },
-  { label: 'xʸ', value: '^' }, { label: '1/x', value: '1÷(' },
-  { label: 'π' }, { label: 'e' },
-];
-
-// Jeden wspólny odstęp dla całego ekranu kalkulatora.
 const GAP = 10;
 
 function nextParenthesis(expression: string): string {
@@ -70,34 +50,30 @@ function CalculatorScreen() {
   return (
     <View style={[styles.calculator, landscape && styles.calculatorLandscape]}>
       <Display value={expression || '0'} compact={landscape} />
-
+ 
       <View style={landscape ? styles.rowLayout : styles.columnLayout}>
-        <Keypad keys={BASIC_KEYSET} columns={4} onKeyPress={handlePress} />
-        {landscape && <Keypad keys={EXTENDED_KEYSET} columns={2} onKeyPress={handlePress} />}
+        <Keypad rows={BASIC_KEYSET} onKeyPress={handlePress} />
+        {landscape && <Keypad rows={EXTENDED_KEYSET} onKeyPress={handlePress} />}
       </View>
     </View>
   );
 }
 
 type KeypadProps = {
-  keys: Key[];
-  columns: number;
+  rows: Key[][];
   onKeyPress: (key: Key) => void;
 };
 
 // Jedna siatka dla obu bloków: dzieli listę klawiszy na rzędy po `columns` sztuk.
-function Keypad({ keys, columns, onKeyPress }: KeypadProps) {
-  const rows: Key[][] = [];
-  for (let i = 0; i < keys.length; i += columns) {
-    rows.push(keys.slice(i, i + columns));
-  }
-
+function Keypad({ rows, onKeyPress }: KeypadProps) {
+  const columns = rows[0].reduce((sum, key) => sum + (key.span ?? 1), 0);
+ 
   return (
     <View style={[styles.keypad, { flex: columns }]}>
       {rows.map((row) => (
         <View key={row[0].label} style={styles.buttonRow}>
           {row.map((key) => (
-            <CalcButton key={key.label} label={key.label} onPress={() => onKeyPress(key)} />
+            <CalcButton key={key.label} label={key.label} span={key.span} onPress={() => onKeyPress(key)} />
           ))}
         </View>
       ))}
@@ -112,7 +88,7 @@ type DisplayProps = {
 
 function Display({ value, compact }: DisplayProps) {
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
-
+ 
   return (
     <View style={[styles.display, compact && styles.displayCompact]}>
       <ScrollView
@@ -131,14 +107,19 @@ function Display({ value, compact }: DisplayProps) {
 
 type CalcButtonProps = {
   label: string;
+  span?: number;
   onPress: () => void;
 };
 
-function CalcButton({ label, onPress }: CalcButtonProps) {
+function CalcButton({ label, span = 1, onPress }: CalcButtonProps) {
   return (
     <Pressable
       onPress={onPress}
-      style={({ pressed }) => [styles.calcButton, pressed && styles.calcButtonPressed]}
+      style={({ pressed }) => [
+        styles.calcButton,
+        { flexGrow: span, flexBasis: GAP * (span - 1) },
+        pressed && styles.calcButtonPressed,
+      ]}
     >
       <Text style={styles.calcButtonText}>{label}</Text>
     </Pressable>
@@ -197,7 +178,7 @@ const styles = StyleSheet.create({
     gap: GAP,
   },
   calcButton: {
-    flex: 1,
+    flexShrink: 1,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: '#eceff3',
