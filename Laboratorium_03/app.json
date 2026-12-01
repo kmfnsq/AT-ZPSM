@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "ZPSM-Kalkulator",
-    "slug": "ZPSM-Kalkulator",
-    "version": "1.0.0",
+    "name": "AT-ZPSM-Kalkulator",
+    "slug": "AT-ZPSM-Kalkulator",
+    "version": "3.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
