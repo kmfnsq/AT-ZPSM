@@ -8,6 +8,7 @@ import { BASIC_KEYSET, EXTENDED_KEYSET} from './src/keys';
 import * as SplashScreen from 'expo-splash-screen';
 
 import { evaluate, ExpressionError } from './src/logic/evaluate';
+import { StatusBar } from 'expo-status-bar';
 
 SplashScreen.preventAutoHideAsync();
 SplashScreen.setOptions({ duration: 400, fade: true });
@@ -42,6 +43,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
+      <StatusBar style="light" />
       <SafeAreaView style={styles.container}>
         <CalculatorScreen />
       </SafeAreaView>
@@ -133,7 +135,7 @@ function Display({ value, error, compact }: DisplayProps) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#101418',
   },
   calculator: {
     flex: 1,
