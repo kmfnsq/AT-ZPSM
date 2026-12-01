@@ -36,30 +36,30 @@ const styles = StyleSheet.create({
     fontSize: 22,
   },
   digitKey: {
-    backgroundColor: '#eceff3',
+    backgroundColor: '#252c35',
   },
   digitText: {
-    color: '#1a3a5c',
+    color: '#e6edf3',
   },
   operatorKey: {
-    backgroundColor: '#dbe9ec',
+    backgroundColor: '#17363b',
   },
   operatorText: {
-    color: '#005f63',
+    color: '#7fd6da',
     fontWeight: '600',
   },
   equalsKey: {
-    backgroundColor: '#006d72',
+    backgroundColor: '#4fc3c8',
   },
   equalsText: {
-    color: '#fff',
+    color: '#062a2c',
     fontWeight: '700',
   },
   clearKey: {
-    backgroundColor: '#f3d9d6',
+    backgroundColor: '#442523',
   },
   clearText: {
-    color: '#b03a2e',
+    color: '#ffb4a9',
     fontWeight: '600',
   },
 });

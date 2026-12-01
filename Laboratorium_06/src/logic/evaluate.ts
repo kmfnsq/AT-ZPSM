@@ -43,7 +43,7 @@ export function evaluate(input: string): number {
   }
 
   if (!Number.isFinite(result)) { // 10^1000, etc...
-    throw new ExpressionError('Result is not a finite number'); 
+    throw new ExpressionError('Result out of range'); 
   }
 
   return result;
