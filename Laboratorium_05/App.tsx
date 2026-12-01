@@ -2,8 +2,8 @@ import { type ComponentRef, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
-import { CalculatorKey } from './src/components/CalculatorKey';
-import { BASIC_KEYSET, EXTENDED_KEYSET, type Key } from './src/keys';
+import { GAP, Keypad } from './src/components/Keypad';
+import { BASIC_KEYSET, EXTENDED_KEYSET} from './src/keys';
 
 const INSERTS: Record<string, string> = {
   'x²': '^2',
@@ -11,8 +11,6 @@ const INSERTS: Record<string, string> = {
   'xʸ': '^',
   '1/x': '1÷(',
 };
-
-const GAP = 10;
 
 function nextParenthesis(expression: string): string {
   const openCount = expression.split('(').length - expression.split(')').length;
@@ -61,31 +59,9 @@ function CalculatorScreen() {
       <Display value={expression || '0'} compact={landscape} />
  
       <View style={landscape ? styles.rowLayout : styles.columnLayout}>
-        <Keypad rows={BASIC_KEYSET} onKeyPress={handlePress} />
-        {landscape && <Keypad rows={EXTENDED_KEYSET} onKeyPress={handlePress} />}
+        <Keypad keys={BASIC_KEYSET} onPress={handlePress} />
+        {landscape && <Keypad keys={EXTENDED_KEYSET} onPress={handlePress} />}
       </View>
-    </View>
-  );
-}
-
-type KeypadProps = {
-  rows: Key[][];
-  onKeyPress: (label: string) => void;
-};
-
-// Jedna siatka dla obu bloków: dzieli listę klawiszy na rzędy po `columns` sztuk.
-function Keypad({ rows, onKeyPress }: KeypadProps) {
-  const columns = rows[0].reduce((sum, key) => sum + (key.span ?? 1), 0);
- 
-  return (
-    <View style={[styles.keypad, { flex: columns }]}>
-      {rows.map((row) => (
-        <View key={row[0].label} style={styles.buttonRow}>
-          {row.map((key) => (
-            <CalculatorKey key={key.label} item={key} onPress={onKeyPress} />
-          ))}
-        </View>
-      ))}
     </View>
   );
 }
@@ -156,13 +132,5 @@ const styles = StyleSheet.create({
     color: '#1a3a5c',
     fontSize: 36,
     textAlign: 'right',
-  },
-  keypad: {
-    gap: GAP,
-  },
-  buttonRow: {
-    flex: 1,
-    flexDirection: 'row',
-    gap: GAP,
   },
 });
