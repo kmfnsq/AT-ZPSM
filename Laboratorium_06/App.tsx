@@ -7,6 +7,8 @@ import { BASIC_KEYSET, EXTENDED_KEYSET} from './src/keys';
 
 import * as SplashScreen from 'expo-splash-screen';
 
+import { evaluate } from './src/logic/evaluate';
+
 SplashScreen.preventAutoHideAsync();
 SplashScreen.setOptions({ duration: 400, fade: true });
 
@@ -19,13 +21,13 @@ const INSERTS: Record<string, string> = {
 
 function nextParenthesis(expression: string): string {
   const openCount = expression.split('(').length - expression.split(')').length;
-  const canClose = openCount > 0 && /[0-9)%]$/.test(expression);
+  const canClose = openCount > 0 && /[0-9)%πe]$/.test(expression);
   return canClose ? ')' : '(';
 }
 
 export default function App() {
   SplashScreen.hideAsync();
-  
+
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.container}>
@@ -55,6 +57,9 @@ function CalculatorScreen() {
         break;
       case '( )':
         setExpression((previous) => previous + nextParenthesis(previous));
+        break;
+      case '=':
+        console.log(evaluate(expression));
         break;
       default:
         append(INSERTS[label] ?? label);
