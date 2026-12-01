@@ -4,7 +4,6 @@ export type Key = {
   label: string;
   role: KeyRole;
   span?: number;
-  value?: string;
 };
 
 export const BASIC_KEYSET: Key[][] = [
@@ -33,9 +32,8 @@ export const BASIC_KEYSET: Key[][] = [
     { label: '+', role: 'operator' },
   ],
   [
-    { label: '0', role: 'digit' },
+    { label: '0', role: 'digit', span: 2 },
     { label: ',', role: 'digit' },
-    { label: '⌫', role: 'clear' },
     { label: '=', role: 'equals' },
   ],
 ];
@@ -46,12 +44,12 @@ export const EXTENDED_KEYSET: Key[][] = [
     { label: ')', role: 'operator' },
   ],
   [
-    { label: 'x²', role: 'operator', value: '^2' },
-    { label: '√', role: 'operator', value: '√(' },
+    { label: 'x²', role: 'operator' },
+    { label: '√', role: 'operator' },
   ],
   [
-    { label: 'xʸ', role: 'operator', value: '^' },
-    { label: '1/x', role: 'operator', value: '1÷(' },
+    { label: 'xʸ', role: 'operator' },
+    { label: '1/x', role: 'operator' },
   ],
   [
     { label: 'π', role: 'digit' },
