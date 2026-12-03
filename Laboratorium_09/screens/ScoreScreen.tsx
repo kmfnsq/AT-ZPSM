@@ -1,32 +1,60 @@
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { saveResult } from '../storage/storage';
 
-import { findTest } from '../data/tests';
-import type { HomeStackParamList } from '../navigation/types';
+export default function ScoreScreen({ route, navigation }: any) {
+  const { nick, score, total, type } = route.params ?? {};
+  const savedRef = useRef(false);
 
-type Props = NativeStackScreenProps<HomeStackParamList, 'Score'>;
-
-export default function ScoreScreen({ route, navigation }: Props) {
-  const { testId, score, total } = route.params;
-  const test = findTest(testId);
+  useEffect(() => {
+    if (savedRef.current) {
+      return;
+    }
+    savedRef.current = true;
+    saveResult({
+      nick: nick ?? '',
+      score: Number(score ?? 0),
+      total: Number(total ?? 0),
+      type: type ?? '',
+    });
+  }, [nick, score, total, type]);
 
   return (
     <View style={styles.container}>
       <Text style={styles.score}>
-        {score} / {total}
+        {score}/{total}
       </Text>
-      <Text style={styles.testName}>{test?.name ?? ''}</Text>
-
-      <Pressable onPress={() => navigation.popToTop()}>
-        <Text style={styles.link}>Wróć do listy testów</Text>
-      </Pressable>
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => navigation.navigate('Results')}
+      >
+        <Text style={styles.buttonText}>Lista wyników</Text>
+      </TouchableOpacity>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
-  score: { fontSize: 56, fontWeight: '800', color: '#1f3a5f' },
-  testName: { fontSize: 16, color: '#555', marginBottom: 16 },
-  link: { fontSize: 14, color: '#0b6e6e' },
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 24,
+  },
+  score: {
+    fontSize: 32,
+    fontWeight: '700',
+    marginBottom: 24,
+  },
+  button: {
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    backgroundColor: '#1e3a8a',
+  },
+  buttonText: {
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
 });
