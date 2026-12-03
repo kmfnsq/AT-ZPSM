@@ -9,6 +9,11 @@ import RootNavigator from './navigation/RootNavigator';
 import WelcomeScreen from './screens/WelcomeScreen';
 import { acceptTerms, hasAcceptedTerms } from './storage/storage';
 
+import * as SplashScreen from 'expo-splash-screen';
+
+SplashScreen.preventAutoHideAsync();
+SplashScreen.setOptions({ duration: 400, fade: true });
+
 function Gate() {
   const [accepted, setAccepted] = useState<boolean | null>(null);
 
@@ -45,6 +50,8 @@ function Gate() {
 }
 
 export default function App() {
+  SplashScreen.hideAsync();
+  
   return (
     <GestureHandlerRootView style={styles.root}>
       <SafeAreaProvider>
