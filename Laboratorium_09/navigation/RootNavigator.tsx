@@ -5,6 +5,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
 import QuizScreen from '../screens/QuizScreen';
 import ResultsScreen from '../screens/ResultsScreen';
+import ScoreScreen from '../screens/ScoreScreen';
 import DrawerContent from './DrawerContent';
 import type { HomeStackParamList, RootDrawerParamList } from './types';
 
@@ -28,8 +29,16 @@ function HomeStack() {
       <Stack.Screen
         name="Quiz"
         component={QuizScreen}
+        getId={({ params }) => params.testId}
         options={{ title: 'Test' }}
       />
+
+      <Stack.Screen 
+        name="Score"
+        component={ScoreScreen}
+        options={{ title: 'Wynik' }}
+      />
+
     </Stack.Navigator>
   );
 }

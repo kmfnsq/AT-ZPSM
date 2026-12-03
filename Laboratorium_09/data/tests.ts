@@ -1,3 +1,5 @@
+import { getTasks } from './tasks';
+
 export type TestSummary = {
   id: string;
   name: string;
@@ -10,19 +12,19 @@ export const TESTS: TestSummary[] = [
     id: 'react-native-basics',
     name: 'Podstawy React Native',
     description: 'Komponenty, style i układ flexbox.',
-    numberOfTasks: 10,
+    numberOfTasks: getTasks('react-native-basics').length,
   },
   {
     id: 'typescript-types',
     name: 'Typy w TypeScript',
     description: 'Aliasy typów, unie i typy generyczne.',
-    numberOfTasks: 8,
+    numberOfTasks: getTasks('typescript-types').length,
   },
   {
     id: 'navigation',
     name: 'Nawigacja w aplikacji',
     description: 'Stos, szuflada i parametry tras.',
-    numberOfTasks: 6,
+    numberOfTasks: getTasks('navigation').length,
   },
 ];
 
