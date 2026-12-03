@@ -1,0 +1,8 @@
+| Dana                       | Gdzie lezy                                                    | Przezywa zamkniecie? | Czy tak ma byc? |
+|----------------------------|---------------------------------------------------------------|----------------------|-----------------
+| zgoda na regulamin         | AsyncStorage                                                  | Tak                  | Tak - użytkownik nie musi akceptować regulaminu przy każdym uruchomieniu aplikacji. |
+| lista wynikow              | AsyncStorage oraz stan komponentu useState na ekranie wynikow | Tak                  | Tak - zapisane wyniki powinny pozostać widoczne także po ponownym uruchomieniu aplikacji.
+| wynik wlasnie zapisywany   | AsyncStorage oraz parametry nawigacji na ekranie wyniku       | Tak                  | Tak - po zapisaniu na ekranie wyniku trafia do trwałej listy wyników i nie ginie po zamknięciu.
+| numer biezacego pytania    | Stan komponentu useState na ekranie quizu                     | Nie                  | Tak - porzucony w połowie test nie powinien wznawiać się od zapamiętanego pytania.
+| punkty w trwajacym tescie  | Stan komponentu useState na ekranie quizu                     | Nie                  | Tak - punkty z przerwanego, niedokończonego testu nie powinny przetrwać zamknięcia aplikacji.
+| pozycja przewiniecia listy | Stan komponentu FlatList                                      | Nie                  | Tak - po ponownym uruchomieniu lista otwiera się od początku, a jej zawartość jest wczytywana z magazynu.

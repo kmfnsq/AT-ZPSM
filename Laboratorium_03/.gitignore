@@ -1,6 +1,9 @@
 # Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
 
-# Claude
+# IDE
+.idea/
+
+# clause
 .claude/
 
 # dependencies
@@ -20,6 +23,7 @@ expo-env.d.ts
 *.p12
 *.key
 *.mobileprovision
+*.log
 
 # Metro
 .metro-health-check*
